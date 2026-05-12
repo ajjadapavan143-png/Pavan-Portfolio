@@ -2,6 +2,17 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Linkedin, Github, Send } from "lucide-react";
 
 const Contact = () => {
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const name = formData.get('name');
+        const email = formData.get('email');
+        const subject = formData.get('subject');
+        const message = formData.get('message');
+        
+        window.location.href = `mailto:ajjadapavan422@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+    };
+
     return (
         <section id="contact" className="py-20 relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,7 +73,7 @@ const Contact = () => {
                                 <a href="https://linkedin.com" className="p-4 glass glass-hover rounded-2xl text-slate-400 hover:text-primary transition-all">
                                     <Linkedin size={20} />
                                 </a>
-                                <a href="https://github.com" className="p-4 glass glass-hover rounded-2xl text-slate-400 hover:text-primary transition-all">
+                                <a href="https://github.com/ajjadapavan143-png" target="_blank" rel="noopener noreferrer" className="p-4 glass glass-hover rounded-2xl text-slate-400 hover:text-primary transition-all">
                                     <Github size={20} />
                                 </a>
                             </div>
@@ -75,12 +86,13 @@ const Contact = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <form className="glass p-8 rounded-3xl border border-white/10 space-y-6">
+                        <form onSubmit={handleSubmit} className="glass p-8 rounded-3xl border border-white/10 space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
                                     <label className="block text-sm font-medium text-slate-400 mb-2">Name</label>
                                     <input
                                         type="text"
+                                        name="name"
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-white"
                                         placeholder="John Doe"
                                         required
@@ -90,6 +102,7 @@ const Contact = () => {
                                     <label className="block text-sm font-medium text-slate-400 mb-2">Email</label>
                                     <input
                                         type="email"
+                                        name="email"
                                         className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-white"
                                         placeholder="john@example.com"
                                         required
@@ -100,6 +113,7 @@ const Contact = () => {
                                 <label className="block text-sm font-medium text-slate-400 mb-2">Subject</label>
                                 <input
                                     type="text"
+                                    name="subject"
                                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-white"
                                     placeholder="How can I help?"
                                     required
@@ -108,6 +122,7 @@ const Contact = () => {
                             <div>
                                 <label className="block text-sm font-medium text-slate-400 mb-2">Message</label>
                                 <textarea
+                                    name="message"
                                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-white h-32 resize-none"
                                     placeholder="Your message here..."
                                     required

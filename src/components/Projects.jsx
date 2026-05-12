@@ -7,7 +7,7 @@ const Projects = () => {
             title: "Skin Cancer Classification",
             description: "A medical AI project that classifies skin lesions into Benign or Malignant categories using Deep Learning. Helps doctors in early diagnosis support.",
             tech: ["Python", "TensorFlow", "OpenCV", "MySQL", "HTML/CSS"],
-            github: "#",
+            github: "https://github.com/ajjadapavan143-png",
             demo: "#",
             image: "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=800&auto=format&fit=crop",
         },
@@ -15,7 +15,7 @@ const Projects = () => {
             title: "Nail Disease Detection",
             description: "An innovative CNN-based system designed to identify various nail diseases from digital images, providing initial health screenings.",
             tech: ["Python", "CNN", "Keras", "Flask", "Tailwind"],
-            github: "#",
+            github: "https://github.com/ajjadapavan143-png",
             demo: "#",
             image: "https://images.unsplash.com/photo-1510511459019-5dee99c43dbf?q=80&w=800&auto=format&fit=crop",
         },
@@ -23,7 +23,7 @@ const Projects = () => {
             title: "Portfolio Website",
             description: "A modern, responsive portfolio built with React and Tailwind CSS, featuring glassmorphism design and smooth scroll animations.",
             tech: ["React.js", "Tailwind CSS", "Framer Motion", "Vite"],
-            github: "#",
+            github: "https://github.com/ajjadapavan143-png",
             demo: "#",
             image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
         },
@@ -87,6 +87,8 @@ const Projects = () => {
                                 <div className="flex items-center gap-4">
                                     <a
                                         href={project.github}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         className="flex-1 flex items-center justify-center gap-2 py-2 glass glass-hover text-white rounded-xl text-sm font-semibold border border-white/10"
                                     >
                                         <Github size={16} />
